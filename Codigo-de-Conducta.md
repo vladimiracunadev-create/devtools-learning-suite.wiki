@@ -8,11 +8,11 @@ En el interes de fomentar un entorno abierto y acogedor, nosotros como contribuy
 
 Ejemplos de comportamiento que contribuyen a crear un ambiente positivo:
 
-* Uso de lenguaje acogedor e inclusivo.
-* Respeto a diferentes puntos de vista y experiencias.
-* Aceptar criticas constructivas con elegancia.
-* Centrarse en lo que es mejor para la comunidad.
-* Mostrar empatia hacia otros miembros de la comunidad.
+*   Uso de lenguaje acogedor e inclusivo.
+*   Respeto a diferentes puntos de vista y experiencias.
+*   Aceptar criticas constructivas con elegancia.
+*   Centrarse en lo que es mejor para la comunidad.
+*   Mostrar empatia hacia otros miembros de la comunidad.
 
 ## Responsabilidades de los Mantenedores
 

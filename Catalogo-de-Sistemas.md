@@ -2,7 +2,7 @@
 
 Este manual proporciona una vision profunda de cada componente de la suite **Microsistemas**, explicando su proposito, importancia y la justificacion tecnica detras de su creacion.
 
----
+***
 
 ## 🏛️ La Nueva Arquitectura Core (El "Motor")
 
@@ -10,109 +10,109 @@ Antes de detallar las aplicaciones, es fundamental entender los cambios estructu
 
 ### 1. Sistema de Autoloading PSR-4
 
-- **Que es**: Un estandar moderno de carga automatica de clases.
-- **Por que**: Elimina la necesidad de `include` o `require` manuales, reduciendo errores de "archivo no encontrado" y permitiendo que el sistema escale infinitamente sin desorden.
-- **Importancia**: Garantiza que el proyecto funcione como una libreria estandar de la industria, permitiendo la integracion de cualquier paquete de terceros via Composer.
+*   **Que es**: Un estandar moderno de carga automatica de clases.
+*   **Por que**: Elimina la necesidad de `include` o `require` manuales, reduciendo errores de "archivo no encontrado" y permitiendo que el sistema escale infinitamente sin desorden.
+*   **Importancia**: Garantiza que el proyecto funcione como una libreria estandar de la industria, permitiendo la integracion de cualquier paquete de terceros via Composer.
 
 ### 2. Capa Core (Config & Database)
 
-- **Que es**: Clases centralizables en `src/Core/` que gestionan la "inteligencia" compartida.
-- **Por que**: Aplicamos el patron **Singleton** para la base de datos (una sola conexion para todo el sistema) y el patron **12-Factor App** para la configuracion (mediante archivos `.env`).
-- **Importancia**: Separa la logica de negocio de la configuracion sensible. Si cambias de servidor o de base de datos, solo tocas un archivo, no todo el codigo.
+*   **Que es**: Clases centralizables en `src/Core/` que gestionan la "inteligencia" compartida.
+*   **Por que**: Aplicamos el patron **Singleton** para la base de datos (una sola conexion para todo el sistema) y el patron **12-Factor App** para la configuracion (mediante archivos `.env`).
+*   **Importancia**: Separa la logica de negocio de la configuracion sensible. Si cambias de servidor o de base de datos, solo tocas un archivo, no todo el codigo.
 
 ### 3. Contenedores Docker e Infraestructura Inmutable
 
-- **Que es**: El sistema se empaqueta en una "caja" (contenedor) que incluye Apache, PHP y todas sus extensiones.
-- **Por que**: Para evitar el clasico error "en mi maquina funciona".
-- **Importancia**: Permite que un nuevo desarrollador o un servidor de produccion levante el sistema en segundos con una configuracion identica a la original.
+*   **Que es**: El sistema se empaqueta en una "caja" (contenedor) que incluye Apache, PHP y todas sus extensiones.
+*   **Por que**: Para evitar el clasico error "en mi maquina funciona".
+*   **Importancia**: Permite que un nuevo desarrollador o un servidor de produccion levante el sistema en segundos con una configuracion identica a la original.
 
----
+***
 
 ## 🛠️ Catalogo de Microsistemas (apps/)
 
 ### 📊 CapacitySim (El Simulador de Carga)
 
-- **Que hace?**: Simulador heuristico de capacidad y RPS para infraestructuras con estimacion de costos basado en proveedores cloud (AWS, GCP, Azure).
-- **Para que?**: Para proyectar el hardware necesario y los costos operativos antes de realizar el despliegue real.
-- **Importancia**: Ayuda en la toma de decisiones financieras y tecnicas, evitando el sobre-dimensionamiento o cuellos de botella inesperados.
+*   **Que hace?**: Simulador heuristico de capacidad y RPS para infraestructuras con estimacion de costos basado en proveedores cloud (AWS, GCP, Azure).
+*   **Para que?**: Para proyectar el hardware necesario y los costos operativos antes de realizar el despliegue real.
+*   **Importancia**: Ayuda en la toma de decisiones financieras y tecnicas, evitando el sobre-dimensionamiento o cuellos de botella inesperados.
 
 ### 📊 SQL Viewer (El Inspector de Datos)
 
-- **Que hace?**: Permite explorar bases de datos MySQL, ver tablas y ejecutar consultas SQL desde el navegador.
-- **Para que?**: Para evitar abrir herramientas pesadas como phpMyAdmin o clientes de escritorio para tareas rapidas de diagnostico.
-- **Importancia**: Es la herramienta de "primera respuesta". Permite verificar datos en tiempo real de forma segura gracias a sus avisos de confirmacion en borrados.
+*   **Que hace?**: Permite explorar bases de datos MySQL, ver tablas y ejecutar consultas SQL desde el navegador.
+*   **Para que?**: Para evitar abrir herramientas pesadas como phpMyAdmin o clientes de escritorio para tareas rapidas de diagnostico.
+*   **Importancia**: Es la herramienta de "primera respuesta". Permite verificar datos en tiempo real de forma segura gracias a sus avisos de confirmacion en borrados.
 
 ### 📖 Git Trainer (La Biblioteca de Comandos)
 
-- **Que hace?**: Un buscador interactivo de comandos Git con explicaciones detalladas.
-- **Para que?**: Para servir como guia de referencia rapida ante escenarios complejos de Git que un desarrollador no recuerda de memoria.
-- **Importancia**: Reduce errores humanos en el control de versiones, proporcionando comandos probados y seguros para el flujo de trabajo diario.
+*   **Que hace?**: Un buscador interactivo de comandos Git con explicaciones detalladas.
+*   **Para que?**: Para servir como guia de referencia rapida ante escenarios complejos de Git que un desarrollador no recuerda de memoria.
+*   **Importancia**: Reduce errores humanos en el control de versiones, proporcionando comandos probados y seguros para el flujo de trabajo diario.
 
 ### 🐘 PHP Migrator (El Modernizador)
 
-- **Que hace?**: Analiza codigo PHP antiguo y sugiere cambios para versiones modernas (PHP 8.2+).
-- **Para que?**: Para facilitar la actualizacion de sistemas "legacy" (antiguos) que corren riesgo de seguridad por usar funciones obsoletas.
-- **Importancia**: Da una segunda vida al software antiguo, transformando codigo de hace 10 anos en codigo moderno y eficiente de forma guiada.
+*   **Que hace?**: Analiza codigo PHP antiguo y sugiere cambios para versiones modernas (PHP 8.2+).
+*   **Para que?**: Para facilitar la actualizacion de sistemas "legacy" (antiguos) que corren riesgo de seguridad por usar funciones obsoletas.
+*   **Importancia**: Da una segunda vida al software antiguo, transformando codigo de hace 10 anos en codigo moderno y eficiente de forma guiada.
 
 ### 📝 Log Viewer (El Auditor Seguro)
 
-- **Que hace?**: Permite leer archivos de registro del servidor sin necesidad de acceder a la consola del sistema.
-- **Para que?**: Para diagnosticar por que algo fallo sin tener conocimientos avanzados de administracion de servidores Linux.
-- **Importancia**: Seguridad. Al usar una lista blanca de archivos, permite que un programador audite errores sin tener permisos de root o acceso a archivos sensibles del sistema operativo.
+*   **Que hace?**: Permite leer archivos de registro del servidor sin necesidad de acceder a la consola del sistema.
+*   **Para que?**: Para diagnosticar por que algo fallo sin tener conocimientos avanzados de administracion de servidores Linux.
+*   **Importancia**: Seguridad. Al usar una lista blanca de archivos, permite que un programador audite errores sin tener permisos de root o acceso a archivos sensibles del sistema operativo.
 
 ### 🔀 Conversor de Texto (El Sanitizador)
 
-- **Que hace?**: Codifica textos especiales en HTML o Unicode.
-- **Para que?**: Para asegurar que los textos con tildes o caracteres especiales no se "rompan" al enviarlos a una base de datos o mostrarlos en un sitio web.
-- **Importancia**: Previene el *mojibake* (caracteres extranos) y asegura que tu aplicacion sea compatible con estandares internacionales de codificacion.
+*   **Que hace?**: Codifica textos especiales en HTML o Unicode.
+*   **Para que?**: Para asegurar que los textos con tildes o caracteres especiales no se "rompan" al enviarlos a una base de datos o mostrarlos en un sitio web.
+*   **Importancia**: Previene el *mojibake* (caracteres extranos) y asegura que tu aplicacion sea compatible con estandares internacionales de codificacion.
 
 ### 🛠️ JS Tools (El Optimizador)
 
-- **Que hace?**: Minifica, formatea y protege codigo JavaScript.
-- **Para que?**: Para preparar el codigo antes de subirlo a produccion, haciendolo mas ligero y dificil de copiar por terceros.
-- **Importancia**: Rendimiento y Propiedad Intelectual. Menos peso de archivo significa que tu web carga mas rapido.
+*   **Que hace?**: Minifica, formatea y protege codigo JavaScript.
+*   **Para que?**: Para preparar el codigo antes de subirlo a produccion, haciendolo mas ligero y dificil de copiar por terceros.
+*   **Importancia**: Rendimiento y Propiedad Intelectual. Menos peso de archivo significa que tu web carga mas rapido.
 
 ### 📄 YAML Studio (El Ingeniero de Configuracion)
 
-- **Que hace?**: Generador visual de archivos de configuracion YAML.
-- **Para que?**: Para crear archivos de Docker o CI/CD (como los que usa este propio proyecto) sin errores de indentacion.
-- **Importancia**: El formato YAML es estricto y un espacio de mas puede romper todo. Esta herramienta elimina ese riesgo mediante la generacion visual validada.
+*   **Que hace?**: Generador visual de archivos de configuracion YAML.
+*   **Para que?**: Para crear archivos de Docker o CI/CD (como los que usa este propio proyecto) sin errores de indentacion.
+*   **Importancia**: El formato YAML es estricto y un espacio de mas puede romper todo. Esta herramienta elimina ese riesgo mediante la generacion visual validada.
 
 ### 🏗️ CI/CD Library (El Consultor DevOps)
 
-- **Que hace?**: Biblioteca tecnica interactiva que genera configuraciones de automatizacion para 192 escenarios diferentes.
-- **Para que?**: Para estandarizar como el codigo se prueba y se despliega en GitHub, GitLab o Jenkins sin tener que investigar archivos YAML complejos desde cero.
-- **Importancia**: Eficiencia y Robustez. Proporciona patrones probados que incluyen mejores practicas de seguridad (como OIDC y escaneo de secretos), permitiendo que cualquier proyecto de la suite sea "production-ready" en minutos.
+*   **Que hace?**: Biblioteca tecnica interactiva que genera configuraciones de automatizacion para 192 escenarios diferentes.
+*   **Para que?**: Para estandarizar como el codigo se prueba y se despliega en GitHub, GitLab o Jenkins sin tener que investigar archivos YAML complejos desde cero.
+*   **Importancia**: Eficiencia y Robustez. Proporciona patrones probados que incluyen mejores practicas de seguridad (como OIDC y escaneo de secretos), permitiendo que cualquier proyecto de la suite sea "production-ready" en minutos.
 
 ### ☁️ AWS Assistant Pro (El Recetario Cloud Pro)
 
-- **Que hace?**: Asistente inteligente (v2.1.0) para AWS CLI basado en intenciones reales de negocio.
-- **Para que?**: Para facilitar la administracion de infraestructura AWS (S3, ECR, ECS, IAM) mediante una navegacion guiada y segura.
-- **Importancia**: Incluye **Semaforo de Impacto**, **Syntax Highlighting** y **EduIcons** que ensenan arquitectura cloud mientras se opera.
+*   **Que hace?**: Asistente inteligente (v2.1.0) para AWS CLI basado en intenciones reales de negocio.
+*   **Para que?**: Para facilitar la administracion de infraestructura AWS (S3, ECR, ECS, IAM) mediante una navegacion guiada y segura.
+*   **Importancia**: Incluye **Semaforo de Impacto**, **Syntax Highlighting** y **EduIcons** que ensenan arquitectura cloud mientras se opera.
 
 ### 🧩 Katas MultiLang (El Comparador Visual Premium)
 
-- **Que hace?**: Compara visualmente 195 soluciones de codigo en 67 lenguajes/frameworks con UI Glassmorphism Premium.
-- **Para que?**: Para encontrar la sintaxis correcta de un patron en distintos lenguajes, con filtrado, copiado instantaneo y modo paralelo (lado a lado).
-- **Importancia**: Acelera el desarrollo poliglota. Funciona como referencia unificada con diseno inmersivo antifatiga.
+*   **Que hace?**: Compara visualmente 195 soluciones de codigo en 67 lenguajes/frameworks con UI Glassmorphism Premium.
+*   **Para que?**: Para encontrar la sintaxis correcta de un patron en distintos lenguajes, con filtrado, copiado instantaneo y modo paralelo (lado a lado).
+*   **Importancia**: Acelera el desarrollo poliglota. Funciona como referencia unificada con diseno inmersivo antifatiga.
 
 ### 🐍 Python Eval 3000 (El Evaluador de Conocimiento)
 
-- **Que hace?**: Microsistema estatico de evaluacion y estudio para Python y Data Science basado en un banco local de 3000 preguntas en JSON con 4 alternativas, modo quiz aleatorio y explorador de preguntas.
-- **Para que?**: Para autoevaluar el dominio de Python, pandas, NumPy, ML y Data Science con preguntas organizadas por seccion, nivel (Basica/Intermedia/Avanzada) y tipo, sin necesidad de backend ni registro.
-- **Importancia**: Acelera el ciclo de preparacion tecnica. Funciona 100% en el navegador con JSON local, persiste el progreso en `localStorage` y permite reemplazar el dataset sin tocar la UI.
+*   **Que hace?**: Microsistema estatico de evaluacion y estudio para Python y Data Science basado en un banco local de 3000 preguntas en JSON con 4 alternativas, modo quiz aleatorio y explorador de preguntas.
+*   **Para que?**: Para autoevaluar el dominio de Python, pandas, NumPy, ML y Data Science con preguntas organizadas por seccion, nivel (Basica/Intermedia/Avanzada) y tipo, sin necesidad de backend ni registro.
+*   **Importancia**: Acelera el ciclo de preparacion tecnica. Funciona 100% en el navegador con JSON local, persiste el progreso en `localStorage` y permite reemplazar el dataset sin tocar la UI.
 
 ### 🏛️ System Architect Studio (El Taller de Arquitectura)
 
-- **Que hace?**: Plataforma de ingenieria que clasifica, dimensiona, especifica y proyecta la evolucion de sistemas informaticos, con un catalogo de 127 tipos en 12 familias, 9 dimensiones de clasificacion y 39 reglas de compatibilidad.
-- **Para que?**: Para pasar de una idea a una especificacion estructurada, y de ahi a prompts por disciplina, planes de escalabilidad, hojas de ruta y planes de prueba.
-- **Importancia**: Cada cifra declara su formula y sus supuestos, las proyecciones son escenarios y no predicciones, y la generacion es determinista: sin Internet y sin consumo de tokens.
+*   **Que hace?**: Plataforma de ingenieria que clasifica, dimensiona, especifica y proyecta la evolucion de sistemas informaticos, con un catalogo de 127 tipos en 12 familias, 9 dimensiones de clasificacion y 39 reglas de compatibilidad.
+*   **Para que?**: Para pasar de una idea a una especificacion estructurada, y de ahi a prompts por disciplina, planes de escalabilidad, hojas de ruta y planes de prueba.
+*   **Importancia**: Cada cifra declara su formula y sus supuestos, las proyecciones son escenarios y no predicciones, y la generacion es determinista: sin Internet y sin consumo de tokens.
 
----
+***
 
 ## 🚀 Conclusion: Por que creamos todo esto?
 
 Este proyecto nacio para convertir el desarrollo individual en un **proceso industrial**.
 
-- Cada sistema creado resuelve un **"dolor de cabeza"** especifico del dia a dia de un programador.
-- La union de todos estos microsistemas bajo una arquitectura profesional (**Composer + Docker + CI/CD**) significa que ahora tienes una herramienta que no solo es util, sino que es **robusta, escalable y digna de un entorno de ingenieria senior**.
+*   Cada sistema creado resuelve un **"dolor de cabeza"** especifico del dia a dia de un programador.
+*   La union de todos estos microsistemas bajo una arquitectura profesional (**Composer + Docker + CI/CD**) significa que ahora tienes una herramienta que no solo es util, sino que es **robusta, escalable y digna de un entorno de ingenieria senior**.

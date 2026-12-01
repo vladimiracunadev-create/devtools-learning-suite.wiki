@@ -12,9 +12,9 @@ Se recomienda usar siempre la version mas reciente disponible en la rama princip
 
 Si encuentras una vulnerabilidad, por favor **no la publiques como issue**.
 
-- Describe el problema con pasos para reproducir.
-- Indica el microsistema afectado y el archivo.
-- Adjunta evidencia minima (capturas, logs) sin exponer datos sensibles.
+*   Describe el problema con pasos para reproducir.
+*   Indica el microsistema afectado y el archivo.
+*   Adjunta evidencia minima (capturas, logs) sin exponer datos sensibles.
 
 **Canal sugerido:** crear un issue marcado como "security" **sin datos sensibles** y solicitar contacto privado, o comunicarlo por el canal directo que definas en tu perfil.
 
@@ -24,31 +24,31 @@ Si encuentras una vulnerabilidad, por favor **no la publiques como issue**.
 
 Estos microsistemas estan pensados para loopback local (Docker o PHP CLI) o redes controladas. XAMPP no es un runtime soportado; en Apache/Nginx el operador debe aplicar controles equivalentes.
 
-✅ Recomendado: `http://localhost/...`  
+✅ Recomendado: `http://localhost/...`\
 ❌ Evitar: servidor publico accesible desde Internet.
 
 ### 2) Principio de "minimo privilegio"
 
-- Si un microsistema requiere credenciales de BD, usar un usuario con permisos minimos (idealmente solo `SELECT`).
-- Evitar credenciales de produccion.
+*   Si un microsistema requiere credenciales de BD, usar un usuario con permisos minimos (idealmente solo `SELECT`).
+*   Evitar credenciales de produccion.
 
 ### 3) Microsistema 2 (PhpMyAdmin Acotado)
 
-- Mantener `SELECT` como modo por defecto.
-- Si se habilitan `INSERT/UPDATE/DELETE`, hacerlo solo con confirmaciones explicitas y en entornos controlados.
+*   Mantener `SELECT` como modo por defecto.
+*   Si se habilitan `INSERT/UPDATE/DELETE`, hacerlo solo con confirmaciones explicitas y en entornos controlados.
 
 ### 4) Microsistema 3 (Visor de Logs y Configuracion)
 
-- Debe operar en modo **solo lectura**.
-- Usar whitelist de rutas/archivos permitidos.
-- Bloquear traversal (`../`) y rutas absolutas fuera del scope permitido.
+*   Debe operar en modo **solo lectura**.
+*   Usar whitelist de rutas/archivos permitidos.
+*   Bloquear traversal (`../`) y rutas absolutas fuera del scope permitido.
 
 ### 5) Datos sensibles
 
 Nunca guardar:
 
-- Passwords, tokens, keys, secrets en el repositorio.
-- Dumps productivos o logs con datos personales.
+*   Passwords, tokens, keys, secrets en el repositorio.
+*   Dumps productivos o logs con datos personales.
 
 Usar variables de entorno y archivos fuera del repo si aplica.
 
@@ -58,24 +58,24 @@ Este repositorio ha pasado por un proceso de hardening para mitigar riesgos:
 
 ### 🛡️ Docker & Contenedores
 
-- **Imagenes Especificas**: No se usan tags `latest`, se fijan versiones estables.
-- **No-Root**: Los procesos principales corren bajo usuarios con privilegios limitados (`www-data`).
-- **Healthchecks**: Monitoreo nativo del estado de salud de los servicios.
-- **Capas Minimas**: Limpieza de cache de apt y archivos temporales.
+*   **Imagenes Especificas**: No se usan tags `latest`, se fijan versiones estables.
+*   **No-Root**: Los procesos principales corren bajo usuarios con privilegios limitados (`www-data`).
+*   **Healthchecks**: Monitoreo nativo del estado de salud de los servicios.
+*   **Capas Minimas**: Limpieza de cache de apt y archivos temporales.
 
 ### 🛡️ Kubernetes (K8s)
 
-- **SecurityContext**: Se obliga a la ejecucion como no-root y se deshabilitan escaladas de privilegios.
-- **Resource Limits**: Configuracion de cuotas de CPU y Memoria para evitar DoS por agotamiento de recursos.
-- **NetworkPolicies**: Aislamiento de red para trafico este-oeste (demo).
+*   **SecurityContext**: Se obliga a la ejecucion como no-root y se deshabilitan escaladas de privilegios.
+*   **Resource Limits**: Configuracion de cuotas de CPU y Memoria para evitar DoS por agotamiento de recursos.
+*   **NetworkPolicies**: Aislamiento de red para trafico este-oeste (demo).
 
 ### 🛡️ HUB CLI & Aplicaciones
 
-- **Input Sanitization**: Validacion estricta de IDs de aplicacion.
-- **Path Traversal Prevention**: Validacion de rutas usando `abspath` para asegurar el scope en `apps/`.
-- **Allowed Commands**: Lista blanca de ejecutables permitidos (`php`, `python`, `node`, etc).
+*   **Input Sanitization**: Validacion estricta de IDs de aplicacion.
+*   **Path Traversal Prevention**: Validacion de rutas usando `abspath` para asegurar el scope en `apps/`.
+*   **Allowed Commands**: Lista blanca de ejecutables permitidos (`php`, `python`, `node`, etc).
 
 ### 🛡️ Desarrollo & CI/CD
 
-- **Secret Scanning**: Integracion de TruffleHog y pre-commit (detect-secrets).
-- **Dependency Scanning**: Flujo de CI para deteccion de vulnerabilidades en librerias.
+*   **Secret Scanning**: Integracion de TruffleHog y pre-commit (detect-secrets).
+*   **Dependency Scanning**: Flujo de CI para deteccion de vulnerabilidades en librerias.

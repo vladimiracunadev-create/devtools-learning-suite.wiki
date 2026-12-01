@@ -59,10 +59,10 @@ make hub-up APP=CapacitySim
 
 Verifica la salud integral del entorno de desarrollo. Ahora incluye validaciones extendidas:
 
-1. **Herramientas Base**: Docker, Git, PHP.
-2. **Configuracion**: Existencia de archivo `.env` y carpeta `vendor`.
-3. **Red**: Disponibilidad de puertos criticos (8000, 8080).
-4. **Contenedores**: Estado de salud (`healthy`) de los servicios Docker (si estan corriendo).
+1.  **Herramientas Base**: Docker, Git, PHP.
+2.  **Configuracion**: Existencia de archivo `.env` y carpeta `vendor`.
+3.  **Red**: Disponibilidad de puertos criticos (8000, 8080).
+4.  **Contenedores**: Estado de salud (`healthy`) de los servicios Docker (si estan corriendo).
 
 ```bash
 # Via Makefile
@@ -93,8 +93,8 @@ compose_file: "docker-compose.yml" # Opcional
 
 El Hub implementa varias medidas de seguridad:
 
-- **Prevencion de Path Traversal**: Solo permite operaciones dentro del directorio `apps/`.
-- **Allowlist**: Solo comandos pre-aprobados pueden ser ejecutados via `run_cmd`.
-- **Validacion de Input**: Sanitizacion estricta de IDs de aplicacion.
+*   **Prevencion de Path Traversal**: Solo permite operaciones dentro del directorio `apps/`.
+*   **Allowlist**: Solo comandos pre-aprobados pueden ser ejecutados via `run_cmd`.
+*   **Validacion de Input**: Sanitizacion estricta de IDs de aplicacion.
 
 Para mas detalles sobre politicas de seguridad, consulta [Seguridad](Seguridad).
